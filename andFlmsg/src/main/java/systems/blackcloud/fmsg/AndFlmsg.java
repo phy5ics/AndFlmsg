@@ -12,7 +12,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.AndFlmsg;
+package systems.blackcloud.fmsg;
 
 /**
  * @author John Douyere <vk2eta@gmail.com>
@@ -350,7 +350,7 @@ public class AndFlmsg extends AppCompatActivity {
     public static OnSharedPreferenceChangeListener splistener;
 
     //USB serial interface
-    private static final String ACTION_USB_PERMISSION = "com.AndFlmsg.USB_PERMISSION";
+    private static final String ACTION_USB_PERMISSION = "systems.blackcloud.fmsg.USB_PERMISSION";
     public static UsbSerialPort usbSerialPort = null;
     public enum UsbPermission { Unknown, Requested, Granted, Denied };
     public static UsbPermission usbPermission = UsbPermission.Unknown;
@@ -1389,7 +1389,7 @@ public class AndFlmsg extends AppCompatActivity {
             }
         } else { // start if not ON yet AND we haven't paused the modem manually
             if (!ProcessorON && !modemPaused) {
-                String NOTIFICATION_CHANNEL_ID = "com.AndFlmsg";
+                String NOTIFICATION_CHANNEL_ID = "systems.blackcloud.fmsg";
                 String channelName = "Background Modem";
                 NotificationChannel chan = null;
                 NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID);

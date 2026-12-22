@@ -14,7 +14,7 @@
  */
 
 
-package com.AndFlmsg;
+package systems.blackcloud.fmsg;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;

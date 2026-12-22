@@ -22,7 +22,7 @@
 // ----------------------------------------------------------------------------
 
 
-package com.AndFlmsg;
+package systems.blackcloud.fmsg;
 
 public class mfskVaricode {
     /*

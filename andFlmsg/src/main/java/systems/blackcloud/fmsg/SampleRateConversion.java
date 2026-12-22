@@ -19,7 +19,7 @@
 // similar limits like for RateConv1
 
 
-package com.AndFlmsg;
+package systems.blackcloud.fmsg;
 
 
 public class SampleRateConversion {

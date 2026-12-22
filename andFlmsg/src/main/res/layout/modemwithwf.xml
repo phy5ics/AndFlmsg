@@ -206,7 +206,7 @@
 
             <view
                 android:id="@+id/WFbox"
-                class="com.AndFlmsg.waterfallView"
+                class="systems.blackcloud.fmsg.waterfallView"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
         </LinearLayout>

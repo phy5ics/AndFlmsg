@@ -12,7 +12,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.AndFlmsg;
+package systems.blackcloud.fmsg;
 
 import java.util.Calendar;
 import java.util.concurrent.Semaphore;

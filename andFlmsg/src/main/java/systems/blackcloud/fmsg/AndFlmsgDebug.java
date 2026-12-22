@@ -5,7 +5,7 @@
  * debugging purposes.
  */
 
-package com.AndFlmsg;
+package systems.blackcloud.fmsg;
 
 //error reporting
 
