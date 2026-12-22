@@ -35,7 +35,7 @@ import androidx.activity.result.ActivityResultLauncher;
 public class Processor extends Service {
 
 
-    static String application = "AndFlmsg 1.7.0.0"; // Used to preset an empty status
+    static String application = "FMSG 1.7.0.0"; // Used to preset an empty status
     static String version = "Version 1.7.0.0, 20250909";
 
     static boolean onWindows = true;

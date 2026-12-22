@@ -301,6 +301,7 @@ public class config {
                         editor.putBoolean("TXRSID", true);
 
                         //General and GUI
+                        editor.putString("APPTHEME", FmsgTheme.SCHEME_RED);
                         editor.putBoolean("USEMODELIST", false);
                         editor.putString("BUTTONTEXTSIZE", "12");
                         //Modem - General

@@ -1,20 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/dialoglinlayout"
-	android:orientation="vertical" 
-	android:layout_width="fill_parent"
-	android:layout_height="wrap_content">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/fmsgSurface"
+    android:orientation="vertical"
+    android:padding="14dp">
 
-        <EditText
-            android:id="@+id/edit_text_input"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:maxLines="10"
-            android:textSize="9pt" >
-            <requestFocus >
-            </requestFocus>
-        </EditText>
-    
+    <EditText
+        android:id="@+id/edit_text_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/fmsg_input_box"
+        android:fontFamily="@font/geist_mono"
+        android:maxLines="10"
+        android:minHeight="44dp"
+        android:padding="10dp"
+        android:textColor="?attr/fmsgText"
+        android:textColorHint="?attr/fmsgTertiary"
+        android:textSize="14sp">
+        <requestFocus />
+    </EditText>
+
 </LinearLayout>
-
-

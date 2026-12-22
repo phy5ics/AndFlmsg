@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FMSG Semantic Design Tokens -->
+    <attr name="fmsgGround" format="color" />
+    <attr name="fmsgSurface" format="color" />
+    <attr name="fmsgSurfaceActive" format="color" />
+    <attr name="fmsgText" format="color" />
+    <attr name="fmsgMuted" format="color" />
+    <attr name="fmsgTertiary" format="color" />
+    <attr name="fmsgAccent" format="color" />
+    <attr name="fmsgOnAccent" format="color" />
+    <attr name="fmsgLine" format="color" />
+    <attr name="fmsgLineStrong" format="color" />
+</resources>

@@ -1,65 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    android:orientation="vertical"
-    android:weightSum="1" 
-	android:id="@+id/termscreen" >
+    android:id="@+id/termscreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/fmsgGround"
+    android:orientation="vertical">
+
+    <include layout="@layout/fmsg_header" />
+
+    <!-- Section Subheader -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingTop="8dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="6dp">
 
         <TextView
-            android:visibility="gone"
+            style="@style/FmsgLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="TERMINAL · RX / TX STREAM"
+            android:textColor="?attr/fmsgAccent" />
+
+        <TextView
             android:id="@+id/minsec"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/geist_mono"
             android:text="@string/txt_0000"
-            android:textSize="30sp" >
+            android:textColor="?attr/fmsgText"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
 
-        </TextView>
-	
+    <!-- Framed Terminal Transcript -->
     <ScrollView
         android:id="@+id/terminalscrollview"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:layout_weight="1.00" >
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:layout_marginBottom="10dp"
+        android:layout_weight="1"
+        android:background="@drawable/fmsg_panel"
+        android:fillViewport="true"
+        android:padding="12dp">
 
         <TextView
-            android:textIsSelectable="true"
             android:id="@+id/terminalview"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1.00"
-            android:text="@string/txt_TerminalScreen" >
-        </TextView>
+            android:fontFamily="@font/geist_mono"
+            android:lineSpacingExtra="3dp"
+            android:text="@string/txt_TerminalScreen"
+            android:textColor="?attr/fmsgText"
+            android:textColorHighlight="?attr/fmsgSurfaceActive"
+            android:textIsSelectable="true"
+            android:textSize="13sp" />
     </ScrollView>
 
+    <!-- Bottom Transmit Bar (Fmsg bottom bar layout) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/fmsgLineStrong" />
 
     <LinearLayout
         android:id="@+id/FrameLayout2"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="0.08"
-        android:weightSum="1" >
+        android:background="?attr/fmsgSurface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="10dp">
 
         <EditText
             android:id="@+id/edit_text_out"
-            android:layout_width="fill_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="0.72"
+            android:layout_weight="1"
+            android:background="@drawable/fmsg_input_box"
+            android:fontFamily="@font/geist_mono"
+            android:hint="TRANSMIT OVER RADIO..."
             android:maxLines="3"
-            android:textSize="10pt" >
-            <requestFocus >
-            </requestFocus>
+            android:minHeight="44dp"
+            android:paddingLeft="10dp"
+            android:paddingTop="8dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="8dp"
+            android:textColor="?attr/fmsgText"
+            android:textColorHint="?attr/fmsgTertiary"
+            android:textSize="13sp">
+            <requestFocus />
         </EditText>
 
         <Button
             android:id="@+id/button_sendtext"
-            android:layout_width="90dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="fill_vertical"
-            android:layout_weight="0.14"
-            android:text="@string/bt_SendText" >
-
-        </Button>
-        </LinearLayout>
+            style="@style/FmsgButton.Bracket"
+            android:layout_width="96dp"
+            android:layout_height="44dp"
+            android:layout_marginLeft="10dp"
+            android:text="@string/bt_SendText" />
+    </LinearLayout>
 
 </LinearLayout>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Legacy compatibility aliases -->
+    <color name="complete_black">#FF000000</color>
+    <color name="complete_white">#FFFFFFFF</color>
+    <color name="some_green">#FF8FD670</color>
+    <color name="icon_yellow">#FFFF7A66</color>
+
+    <!-- ========================================================== -->
+    <!-- FMSG COLOR SCHEMES (Day, Red, WP, P43)                  -->
+    <!-- ========================================================== -->
+
+    <!-- 1. DAY ("for the sun" — warm paper & signal orange) -->
+    <color name="fmsg_day_ground">#FFEEEBE3</color>
+    <color name="fmsg_day_surface">#FFE3DFD5</color>
+    <color name="fmsg_day_surface_active">#FFDFCBBF</color>
+    <color name="fmsg_day_text">#FF121210</color>
+    <color name="fmsg_day_muted">#FF57534B</color>
+    <color name="fmsg_day_tertiary">#FFA29D91</color>
+    <color name="fmsg_day_accent">#FFB83E06</color>
+    <color name="fmsg_day_on_accent">#FFEEEBE3</color>
+    <color name="fmsg_day_line">#FFC9C5BB</color>
+    <color name="fmsg_day_line_strong">#FF7B776F</color>
+
+    <!-- 2. RED ("for your eyes" — scotopic dark-adapted red) -->
+    <color name="fmsg_red_ground">#FF000000</color>
+    <color name="fmsg_red_surface">#FF120403</color>
+    <color name="fmsg_red_surface_active">#FF2B0B08</color>
+    <color name="fmsg_red_text">#FFFF5040</color>
+    <color name="fmsg_red_muted">#FFDC3C2E</color>
+    <color name="fmsg_red_tertiary">#FF7A2018</color>
+    <color name="fmsg_red_accent">#FFFF7A66</color>
+    <color name="fmsg_red_on_accent">#FF000000</color>
+    <color name="fmsg_red_line">#FF3E1814</color>
+    <color name="fmsg_red_line_strong">#FF993228</color>
+
+    <!-- 3. WP ("behind tubes" — White Phosphor P45 night vision) -->
+    <color name="fmsg_wp_ground">#FF000000</color>
+    <color name="fmsg_wp_surface">#FF0B0C10</color>
+    <color name="fmsg_wp_surface_active">#FF1B1E26</color>
+    <color name="fmsg_wp_text">#FFC8D0DF</color>
+    <color name="fmsg_wp_muted">#FF8C93A2</color>
+    <color name="fmsg_wp_tertiary">#FF4E535E</color>
+    <color name="fmsg_wp_accent">#FFF4F8FF</color>
+    <color name="fmsg_wp_on_accent">#FF000000</color>
+    <color name="fmsg_wp_line">#FF2B2E36</color>
+    <color name="fmsg_wp_line_strong">#FF6F7685</color>
+
+    <!-- 4. P43 ("behind tubes" — Green Phosphor P43 night vision) -->
+    <color name="fmsg_p43_ground">#FF000000</color>
+    <color name="fmsg_p43_surface">#FF060B05</color>
+    <color name="fmsg_p43_surface_active">#FF152411</color>
+    <color name="fmsg_p43_text">#FF8FD670</color>
+    <color name="fmsg_p43_muted">#FF669654</color>
+    <color name="fmsg_p43_tertiary">#FF38542E</color>
+    <color name="fmsg_p43_accent">#FFDCFABE</color>
+    <color name="fmsg_p43_on_accent">#FF000000</color>
+    <color name="fmsg_p43_line">#FF26361E</color>
+    <color name="fmsg_p43_line_strong">#FF588547</color>
+</resources>

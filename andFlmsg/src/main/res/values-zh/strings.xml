@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bt_AddDeliveryCode">添加发送代码</string>
     <string name="bt_AddMessage">添加消息</string>
@@ -200,7 +200,7 @@
 "您将看到一系列权限请求。\n所有权限对于使此应用程序按预期工作至关重要。 \n如果您阻止任何权限，该应用将无法运行，并且将退出。 \n\n权限说明：\n1.访问精确位置：当不在蜂窝位置时，GPS用于显示准确的时间。 \n2.蓝牙和蓝牙管理：通过蓝牙设备发送和接收调制解调器音频。\n3.写入外部存储：访问SD卡上的应用目录（内部或外部）以存储消息和图像。\n4. 录制音频并修改音频设置：要从内部或外部麦克风捕获音频并调整设置。\n5. 互联网：用于显示和接收Flmsg使用的HTML表单中的数据。 \n6. 广播粘性：具有粘性通知，以便调制解调器服务在后台继续运行。\n7.读取电话状态：在接听电话时断开蓝牙接口。 电信法规通常禁止在没有警告的情况下将人连接到电话网络。\n\n如果您之前拒绝了某些关键权限，则必须返回到设备的设置/应用并重新允许缺少的权限"
     </string>
     <string name="txt_PleaseUseMenuExit">
-请使用菜单，然后使用退出选项关闭AndFlmsg
+请使用菜单，然后使用退出选项关闭 FMSG
     </string>
     <string name="txt_PleaseWaitTxing">请稍候...仍在发送消息</string>
     <string name="txt_Preferences">首选项</string>
@@ -261,7 +261,7 @@
     <string name="txt_WelcomeIntro">
 \n\n 分发该程序是希望它会有用，但没有任何担保； 甚至没有对适销性或特定用途适用性的暗示保证。 有关更多详细信息，请参见GNU通用公共许可证。\n\n在屏幕上左右滑动以切换至其他界面，并使用设备的“菜单”按钮访问首选项和其他功能。\n\n请访问www.w1hkj.com。 有关更多详细信息\n\n 73，Fldigi团队
     </string>
-    <string name="txt_WelcomeToAndFlmsg">欢迎来到AndFlmsg</string>
+    <string name="txt_WelcomeToAndFlmsg">欢迎使用 FMSG</string>
     <string name="txt_Yes">是</string>
     <string name="txt_arlmessage">ARRLl消息</string>
     <string name="txt_crash_toast_text">

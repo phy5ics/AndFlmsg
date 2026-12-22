@@ -1,144 +1,182 @@
 <?xml version="1.0" encoding="utf-8"?>
-		<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-		    android:layout_width="fill_parent"
-		    android:layout_height="match_parent"
-		    android:background="#F0000040"
-		    android:orientation="vertical"
-		    android:weightSum="1" >
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/fmsgGround"
+    android:orientation="vertical">
 
-			<LinearLayout
-			    android:id="@+id/FrameLayout1"
-			    android:layout_width="fill_parent"
-			    android:layout_height="wrap_content"
-			    android:layout_weight="0.02"
-			    android:orientation="horizontal"
-			    android:weightSum="1" >
-			    <Button
-			        android:id="@+id/button_sendoverradio"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_TxOverRadio" >
-			    </Button>
-			    <Button
-			        android:id="@+id/button_shareoverinternet"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_Share" >
-			    </Button>
-			    <Button
-			        android:id="@+id/button_delete"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_Delete" >
-			    </Button>
-			    <Button
-			        android:id="@+id/button_return"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_Return" >
-			    </Button>
-			</LinearLayout>
-			<LinearLayout
-			    android:id="@+id/FrameLayout2"
-			    android:layout_width="fill_parent"
-			    android:layout_height="wrap_content"
-			    android:layout_weight="0.02"
-			    android:orientation="horizontal"
-			    android:weightSum="1" >
-			    <Button
-			        android:id="@+id/button_prevmode"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_PrevMode" >
-			    </Button>
-				<LinearLayout
-				    android:id="@+id/FrameLayout5"
-				    android:layout_width="wrap_content"
-				    android:layout_height="wrap_content"
-				    android:layout_weight="0.6"
-				    android:orientation="vertical"
-				    android:weightSum="1" >
-				    <TextView
-			            android:id="@+id/modetext"
-			            android:layout_width="wrap_content"
-			            android:layout_height="wrap_content"
-			            android:textSize="18sp"
-					    android:singleLine="true" >
-			        </TextView>
-				    <TextView
-			            android:id="@+id/estimatetext"
-			            android:layout_width="wrap_content"
-			            android:layout_height="wrap_content"
-			            android:textSize="18sp"
-			            android:maxLines="2"
-					    android:singleLine="false"  >
-			        </TextView>
-			    </LinearLayout>
-			    <Button
-			        android:id="@+id/button_nextmode"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_NextMode" >
-			    </Button>
-			</LinearLayout>
-			
-			<LinearLayout 
-			    android:id="@+id/imageOptionsLayout"
-			    android:layout_width="fill_parent"
-			    android:layout_height="wrap_content"
-			    android:layout_weight="0.02"
-			    android:orientation="horizontal"
-			    android:weightSum="1" 
-			    android:visibility="gone" >
-			    <Button
-			        android:id="@+id/button_imagemode"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_ImageMode" >
-			    </Button>
-				<LinearLayout
-				    android:id="@+id/FrameLayout4"
-				    android:layout_width="wrap_content"
-				    android:layout_height="wrap_content"
-				    android:layout_weight="0.6"
-				    android:orientation="vertical"
-				    android:weightSum="1" >
-				    <TextView
-			            android:id="@+id/imagemodetext"
-			            android:layout_width="wrap_content"
-			            android:layout_height="wrap_content"
-			            android:textSize="18sp"
-					    android:singleLine="true" >
-			        </TextView>
-				    <TextView
-			            android:id="@+id/totalestimatetext"
-			            android:layout_width="wrap_content"
-			            android:layout_height="wrap_content"
-			            android:textSize="18sp"
-			            android:maxLines="2"
-					    android:singleLine="false"  >
-			        </TextView>
-			    </LinearLayout>
-			    <Button
-			        android:id="@+id/button_speedcolour"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_SpeedColor" >
-			    </Button>
-			</LinearLayout>
-			
-			<WebView  
-				android:id="@+id/htmlwebview1"
-				android:layout_width="fill_parent"
-				android:layout_height="wrap_content"
-				android:layout_weight="0.96" 
-			/>
-		</LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/fmsgSurface"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:id="@+id/FrameLayout1"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginBottom="6dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/button_sendoverradio"
+                style="@style/FmsgButton.Bracket"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="3dp"
+                android:layout_weight="1"
+                android:text="@string/bt_TxOverRadio" />
+
+            <Button
+                android:id="@+id/button_shareoverinternet"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="1"
+                android:text="@string/bt_Share" />
+
+            <Button
+                android:id="@+id/button_delete"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="1"
+                android:text="@string/bt_Delete" />
+
+            <Button
+                android:id="@+id/button_return"
+                style="@style/FmsgButton.Primary"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_weight="1"
+                android:text="@string/bt_Return" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/FrameLayout2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="44dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/button_prevmode"
+                style="@style/FmsgButton"
+                android:layout_width="76dp"
+                android:layout_height="40dp"
+                android:text="@string/bt_PrevMode" />
+
+            <LinearLayout
+                android:id="@+id/FrameLayout5"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp">
+
+                <TextView
+                    android:id="@+id/modetext"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/geist_mono"
+                    android:singleLine="true"
+                    android:textColor="?attr/fmsgAccent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/estimatetext"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/geist_mono"
+                    android:maxLines="2"
+                    android:singleLine="false"
+                    android:textColor="?attr/fmsgMuted"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/button_nextmode"
+                style="@style/FmsgButton"
+                android:layout_width="76dp"
+                android:layout_height="40dp"
+                android:text="@string/bt_NextMode" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/imageOptionsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:minHeight="44dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/button_imagemode"
+                style="@style/FmsgButton"
+                android:layout_width="76dp"
+                android:layout_height="40dp"
+                android:text="@string/bt_ImageMode" />
+
+            <LinearLayout
+                android:id="@+id/FrameLayout4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp">
+
+                <TextView
+                    android:id="@+id/imagemodetext"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/geist_mono"
+                    android:singleLine="true"
+                    android:textColor="?attr/fmsgText"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/totalestimatetext"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/geist_mono"
+                    android:maxLines="2"
+                    android:singleLine="false"
+                    android:textColor="?attr/fmsgMuted"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/button_speedcolour"
+                style="@style/FmsgButton"
+                android:layout_width="76dp"
+                android:layout_height="40dp"
+                android:text="@string/bt_SpeedColor" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/fmsgLineStrong" />
+
+    <WebView
+        android:id="@+id/htmlwebview1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

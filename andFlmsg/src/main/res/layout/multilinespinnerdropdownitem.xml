@@ -2,8 +2,12 @@
 <CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/text1"
     style="?android:attr/spinnerDropDownItemStyle"
-    android:singleLine="false"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="?attr/fmsgSurface"
     android:ellipsize="none"
-  />
+    android:fontFamily="@font/geist_mono"
+    android:padding="10dp"
+    android:singleLine="false"
+    android:textColor="?attr/fmsgText"
+    android:textSize="12sp" />

@@ -88,6 +88,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
 //import android.location.LocationListener;
 import android.location.LocationManager;
 import android.media.AudioManager;
@@ -372,31 +373,25 @@ public class AndFlmsg extends AppCompatActivity {
     // Create runnable for changing the main window's title
     public static final Runnable updatetitle = new Runnable() {
         public void run() {
-            int mIndex = Modem.getModeIndexFullList(Processor.RxModem);
-            //SAMSUNG & WIKO appcompat BUG Workaround
             try {
-                //Only if buttons shown in the action bar ((AppCompatActivity) myContext).supportInvalidateOptionsMenu();
-                if (ProcessorON) {
-                    if (Processor.TXActive) {
-                        //		    myWindow.setTitleColor(Color.YELLOW);
-                        ((AppCompatActivity) myContext).getSupportActionBar().setTitle((Html.fromHtml("<font color=\"#FFFF00\">"
-                                //Remove app name to make space for more information
-                                // + "AndFlmsg- " + Modem.modemCapListString[mIndex] + " - " + Processor.Status + AndFlmsg.txMessageCount
-                                + Modem.modemCapListString[mIndex] + " - " + Processor.Status + AndFlmsg.txMessageCount
-                                + AndFlmsg.txProgressCount
-                                + "</font>")));
+                if (myInstance != null) {
+                    myInstance.refreshFmsgStatusStrip();
+                }
+                if (myContext instanceof AppCompatActivity && ((AppCompatActivity) myContext).getSupportActionBar() != null) {
+                    int mIndex = Modem.getModeIndexFullList(Processor.RxModem);
+                    if (ProcessorON) {
+                        if (Processor.TXActive) {
+                            ((AppCompatActivity) myContext).getSupportActionBar().setTitle(
+                                    Modem.modemCapListString[mIndex] + " - " + Processor.Status
+                                            + AndFlmsg.txMessageCount + AndFlmsg.txProgressCount);
+                        } else {
+                            ((AppCompatActivity) myContext).getSupportActionBar().setTitle(
+                                    Modem.modemCapListString[mIndex] + " - " + Processor.Status);
+                            txProgressCount = "";
+                        }
                     } else {
-                        //		    myWindow.setTitleColor(Color.CYAN);
-                        ((AppCompatActivity) myContext).getSupportActionBar().setTitle((Html.fromHtml("<font color=\"#33D6FF\">" +
-                                //Remove app name to make space for more information
-                                //"AndFlmsg-" + Modem.modemCapListString[mIndex] + " - " + Processor.Status + "</font>")));
-                                Modem.modemCapListString[mIndex] + " - " + Processor.Status + "</font>")));
-                        txProgressCount = ""; //Reset percent complete of file TX
+                        ((AppCompatActivity) myContext).getSupportActionBar().setTitle("MODEM OFF");
                     }
-                } else {
-                    ((AppCompatActivity) myContext).getSupportActionBar().setTitle((Html.fromHtml("<font color=\"#FFFFFF\">" +
-                            //+ "AndFlmsg - Modem OFF" + "</font>")));
-                            "Modem OFF" + "</font>")));
                 }
             } catch (Throwable x) {
                 loggingclass.writelog("\nDebug Information: Samsung/Wiko appcompat compatibility issue workaround activated!", null, true);
@@ -779,7 +774,7 @@ public class AndFlmsg extends AppCompatActivity {
                 case FORMSVIEW:
                 case TEMPLATESVIEW:
                 case SENTITEMSVIEW:
-                    displayModem(RIGHT, false);
+                    displayModem(RIGHT, lastModemWithWaterfall);
                     break;
 
                 // case NEWMSGVIEW :
@@ -794,7 +789,7 @@ public class AndFlmsg extends AppCompatActivity {
             switch (currentview) {
 
                 case TERMVIEW:
-                    displayModem(LEFT, false);
+                    displayModem(LEFT, lastModemWithWaterfall);
                     break;
 
                 case MODEMVIEWnoWF:
@@ -938,12 +933,105 @@ public class AndFlmsg extends AppCompatActivity {
     }
 
 
+    private String appliedFmsgScheme = "";
+    private boolean lastModemWithWaterfall = true;
+
+    public void applyFmsgWindowChrome() {
+        Window win = getWindow();
+        if (win == null) return;
+        int ground = FmsgTheme.resolveColor(this, R.attr.fmsgGround, 0xFF000000);
+        int surface = FmsgTheme.resolveColor(this, R.attr.fmsgSurface, 0xFF000000);
+        win.setBackgroundDrawable(new ColorDrawable(ground));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            win.setStatusBarColor(ground);
+            win.setNavigationBarColor(surface);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            View decor = win.getDecorView();
+            int flags = decor.getSystemUiVisibility();
+            if (FmsgTheme.SCHEME_DAY.equals(appliedFmsgScheme)) {
+                flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            } else {
+                flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            }
+            decor.setSystemUiVisibility(flags);
+        }
+    }
+
+    public void switchFmsgScheme(String newScheme) {
+        String normalized = FmsgTheme.normalizeScheme(newScheme);
+        if (normalized.equals(appliedFmsgScheme)) {
+            return;
+        }
+        FmsgTheme.setScheme(this, normalized);
+        appliedFmsgScheme = FmsgTheme.applyActivityTheme(this);
+        applyFmsgWindowChrome();
+        redisplayCurrentFmsgView();
+    }
+
+    public void openFmsgTab(int tab) {
+        if (tab == FmsgTheme.TAB_TERMINAL) {
+            displayTerminal(NORMAL);
+        } else if (tab == FmsgTheme.TAB_MODEM) {
+            displayModem(NORMAL, lastModemWithWaterfall);
+        } else if (tab == FmsgTheme.TAB_MESSAGES) {
+            displayMessages(NORMAL, lastMsgScreen);
+        }
+    }
+
+    private void redisplayCurrentFmsgView() {
+        inFormDisplay = false;
+        if (currentview == TERMVIEW) {
+            displayTerminal(NORMAL);
+        } else if (currentview == MODEMVIEWwithWF) {
+            displayModem(NORMAL, true);
+        } else if (currentview == MODEMVIEWnoWF) {
+            displayModem(NORMAL, false);
+        } else if (currentview == ABOUTVIEW) {
+            displayAbout();
+        } else {
+            displayMessages(NORMAL, currentview);
+        }
+    }
+
+    public void refreshFmsgStatusStrip() {
+        try {
+            if (ProcessorON) {
+                int mIndex = Modem.getModeIndexFullList(Processor.RxModem);
+                String modeName = (Modem.modemCapListString != null && mIndex >= 0 && mIndex < Modem.modemCapListString.length)
+                        ? Modem.modemCapListString[mIndex] : "MODEM";
+                String status = (Processor.Status != null) ? Processor.Status : "";
+                if (Processor.TXActive) {
+                    String detail = modeName + " · " + status + AndFlmsg.txMessageCount + AndFlmsg.txProgressCount;
+                    FmsgTheme.updateStatusStrip(this, true, true, detail);
+                } else {
+                    txProgressCount = "";
+                    String detail = modeName + " · " + status;
+                    FmsgTheme.updateStatusStrip(this, true, false, detail);
+                }
+            } else {
+                FmsgTheme.updateStatusStrip(this, false, false, "MODEM OFF");
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void loadStyledWebViewHtml(String htmlContent) {
+        if (mWebView == null) return;
+        FmsgTheme.styleWebView(mWebView, this);
+        String styled = FmsgTheme.styleHtmlForWebView(this, htmlContent);
+        mWebView.loadDataWithBaseURL("", styled, "text/html", "UTF-8", "");
+    }
+
     /**
      * Called when the activity is first created.
      */
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        mysp = PreferenceManager.getDefaultSharedPreferences(this);
+        appliedFmsgScheme = FmsgTheme.applyActivityTheme(this);
         super.onCreate(savedInstanceState);
+        applyFmsgWindowChrome();
 
         /*
         //initialise the base folder if required
@@ -1062,26 +1150,10 @@ public class AndFlmsg extends AppCompatActivity {
     //Could be executed only when all necessary permissions are allowed
     private void performOnCreate() {
 
-        // Init config
+        // Init config & Fmsg theme
         mysp = PreferenceManager.getDefaultSharedPreferences(this);
-
-        //Set the Activity's Theme
-        int myTheme = config.getPreferenceI("APPTHEME", 0);
-        switch (myTheme) {
-            case 1:
-                myContext.setTheme(R.style.andFlmsgStandardDark);
-                break;
-            case 2:
-                myContext.setTheme(R.style.andFlmsgStandardLight);
-                break;
-            case 3:
-                myContext.setTheme(R.style.andFlmsgSmallScreen);
-                break;
-            case 0:
-            default:
-                myContext.setTheme(R.style.andFlmsgStandard);
-                break;
-        }
+        appliedFmsgScheme = FmsgTheme.applyActivityTheme(this);
+        applyFmsgWindowChrome();
 
         // Call the folder handling method
         Processor.handlefolderstructure();
@@ -1248,6 +1320,7 @@ public class AndFlmsg extends AppCompatActivity {
 
         // We start with the Terminal screen
         displayTerminal(NORMAL);
+        FmsgTheme.showColdStartSplash(this);
     }
 
     /**
@@ -1333,7 +1406,7 @@ public class AndFlmsg extends AppCompatActivity {
                     chanId = chan.getId();
                 }
                 mBuilder = new NotificationCompat.Builder(this, chanId)
-                        .setSmallIcon(R.drawable.notificationicon)
+                        .setSmallIcon(R.drawable.ic_stat_fmsg)
                         .setContentTitle(getString(R.string.txt_ModemON))
                         .setContentText(getString(R.string.txt_FldigiModemOn))
                         .setOngoing(true);
@@ -1374,6 +1447,16 @@ public class AndFlmsg extends AppCompatActivity {
     @Override
     public void onResume() {
         super.onResume();
+        if (havePassedAllPermissionsTest) {
+            String latestScheme = FmsgTheme.getCurrentScheme(this);
+            if (!latestScheme.equals(appliedFmsgScheme)) {
+                appliedFmsgScheme = FmsgTheme.applyActivityTheme(this);
+                applyFmsgWindowChrome();
+                redisplayCurrentFmsgView();
+            } else {
+                refreshFmsgStatusStrip();
+            }
+        }
         //Update the field in the webview
         // Call a Javascript on the webview to add to the arl text field
         if (updateCsvField) {
@@ -2259,34 +2342,46 @@ public class AndFlmsg extends AppCompatActivity {
     }
     */
 
-    // Simple text transparent popups (Top of screen)
+    // Simple text popups (Top of screen) — night-vision safe Fmsg HUD banner
     public static void topToastText(String message) {
         try {
-            myToast.setText(message);
-            myToast.setGravity(Gravity.TOP, 0, 100);
-            myToast.show();
+            if (myInstance != null) {
+                FmsgTheme.showBanner(myInstance, message, Gravity.TOP);
+            } else if (myToast != null) {
+                myToast.setText(message);
+                myToast.setGravity(Gravity.TOP, 0, 100);
+                myToast.show();
+            }
         } catch (Exception ex) {
             loggingclass.writelog("Toast Message error: " + ex.getMessage(), null, true);
         }
     }
 
-    // Simple text transparent popups TOWARDS MIDDLE OF SCREEN
+    // Simple text popups TOWARDS MIDDLE OF SCREEN — night-vision safe Fmsg HUD banner
     public static void middleToastText(String message) {
         try {
-            myToast.setText(message);
-            myToast.setGravity(Gravity.CENTER, 0, 0);
-            myToast.show();
+            if (myInstance != null) {
+                FmsgTheme.showBanner(myInstance, message, Gravity.CENTER_VERTICAL);
+            } else if (myToast != null) {
+                myToast.setText(message);
+                myToast.setGravity(Gravity.CENTER, 0, 0);
+                myToast.show();
+            }
         } catch (Exception ex) {
             loggingclass.writelog("Toast Message error: " + ex.getMessage(), null, true);
         }
     }
 
-    // Simple text transparent popups (Bottom of screen)
+    // Simple text popups (Bottom of screen) — night-vision safe Fmsg HUD banner
     public static void bottomToastText(String message) {
         try {
-            myToast.setText(message);
-            myToast.setGravity(Gravity.BOTTOM, 0, 100);
-            myToast.show();
+            if (myInstance != null) {
+                FmsgTheme.showBanner(myInstance, message, Gravity.BOTTOM);
+            } else if (myToast != null) {
+                myToast.setText(message);
+                myToast.setGravity(Gravity.BOTTOM, 0, 100);
+                myToast.show();
+            }
         } catch (Exception ex) {
             loggingclass.writelog("Toast Message error: " + ex.getMessage(), null, true);
         }
@@ -2378,11 +2473,12 @@ public class AndFlmsg extends AppCompatActivity {
         // Change layout and remember which one we are on
         currentview = TERMVIEW;
         setContentView(R.layout.terminal);
+        FmsgTheme.bindHeader(this, FmsgTheme.TAB_TERMINAL);
         screenAnimation((ViewGroup) findViewById(R.id.termscreen),
                 screenMovement);
         myTermTV = (TextView) findViewById(R.id.terminalview);
         myTermTV.setHorizontallyScrolling(false);
-        myTermTV.setTextSize(16);
+        myTermTV.setTextSize(14);
         myWindow = getWindow();
         //Set screen always ON if selected
         if (config.getPreferenceB("KEEPSCREENON", false)) {
@@ -2416,8 +2512,6 @@ public class AndFlmsg extends AppCompatActivity {
         myTermSC = (ScrollView) findViewById(R.id.terminalscrollview);
         // update with whatever we have already accumulated then scroll
         AndFlmsg.mHandler.post(AndFlmsg.addtoterminal);
-        // Advise which screen we are in
-        middleToastText(getString(R.string.txt_TerminalScreen));
 
         //Restore the data entry field at the bottom
         EditText myView = (EditText) findViewById(R.id.edit_text_out);
@@ -3057,7 +3151,7 @@ public class AndFlmsg extends AppCompatActivity {
 
         protected void onPostExecute(String result) {
             // progress.dismiss();
-            mWebView.loadDataWithBaseURL("", mDisplayForm, "text/html", "UTF-8", "");
+            loadStyledWebViewHtml(mDisplayForm);
             //Special processing for html forms received over radio
             //Replace copy to drafts with "Install Form"
             if (currentview == INBOXVIEW && Message.formName.startsWith("html_form.")) {
@@ -3154,8 +3248,7 @@ public class AndFlmsg extends AppCompatActivity {
             // progress.dismiss();
             String filePath = Processor.HomePath + Processor.Dirprefix
                     + Processor.DirImages + Processor.Separator;
-            mWebView.loadDataWithBaseURL("", mDisplayForm, "text/html",
-                    "UTF-8", null);
+            loadStyledWebViewHtml(mDisplayForm);
         }
     }
 
@@ -3202,8 +3295,7 @@ public class AndFlmsg extends AppCompatActivity {
 
         protected void onPostExecute(String result) {
             // progress.dismiss();
-            mWebView.loadDataWithBaseURL("", mDisplayForm, "text/html",
-                    "UTF-8", "");
+            loadStyledWebViewHtml(mDisplayForm);
             // Debug
             // Processor.PostToTerminal("\nForm:\n" + mDisplayForm +"\n");
         }
@@ -3465,6 +3557,7 @@ public class AndFlmsg extends AppCompatActivity {
         AndFlmsg.inFormDisplay = false;
 
         setContentView(R.layout.messages);
+        FmsgTheme.bindHeader(this, FmsgTheme.TAB_MESSAGES);
         screenAnimation((ViewGroup) findViewById(R.id.mailscreen),
                 screenAnimation);
 
@@ -3472,7 +3565,7 @@ public class AndFlmsg extends AppCompatActivity {
         msgArrayAdapter = new ArrayAdapter<String>(this, R.layout.maillistview);
         msgListView = (ListView) findViewById(R.id.maillist);
         msgListView.setAdapter(msgArrayAdapter);
-        msgListView.setDividerHeight(8);
+        msgListView.setDividerHeight((int) Math.max(1f, getResources().getDisplayMetrics().density));
 
         currentview = msgScreen;
         lastMsgScreen = currentview; // remember which message folder we were in
@@ -3489,8 +3582,6 @@ public class AndFlmsg extends AppCompatActivity {
                 msgListView.setSelection(0);
                 // Set listener for item selection
                 msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required
-                middleToastText(getString(R.string.txt_InboxViewscreen));
                 msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
                     public boolean onItemLongClick(AdapterView<?> parent,
                                                    // msgListView.setOnItemClickListener(new
@@ -3511,10 +3602,7 @@ public class AndFlmsg extends AppCompatActivity {
                                 public void onClick(View v) {
                                     // Format for display and sharing
                                     mDisplayForm = Message.formatForDisplay(Processor.DirInbox, mFileName, ".html");
-                                    // Android Bug in Webview: Line Feeds are not rendered in loadData but are
-                                    // 	  OK in loadDataWithBaseURL
-                                    // mWebView.loadData(mDisplayForm, "text/html", "UTF-8");
-                                    mWebView.loadDataWithBaseURL("", mDisplayForm, "text/html", "UTF-8", "");
+                                    loadStyledWebViewHtml(mDisplayForm);
                                     // Debug Android Webview horizontal scroll issue
                                     mWebView.getSettings().setLoadWithOverviewMode(false);
                                     mWebView.getSettings().setUseWideViewPort(true);
@@ -3527,10 +3615,7 @@ public class AndFlmsg extends AppCompatActivity {
                                 public void onClick(View v) {
                                     // Format for display and sharing
                                     mDisplayForm = Message.formatForDisplay(Processor.DirInbox, mFileName, ".fc.html");
-                                    // Android Bug in Webview: Line Feeds are not rendered in loadData but are
-                                    // OK in loadDataWithBaseURL
-                                    // mWebView.loadData(mDisplayForm, "text/html", "UTF-8");
-                                    mWebView.loadDataWithBaseURL("", mDisplayForm, "text/html", "UTF-8", "");
+                                    loadStyledWebViewHtml(mDisplayForm);
                                     // Debug Android Webview horizontal scroll issue
                                     mWebView.getSettings().setLoadWithOverviewMode(false);
                                     mWebView.getSettings().setUseWideViewPort(true);
@@ -3543,10 +3628,7 @@ public class AndFlmsg extends AppCompatActivity {
                                 public void onClick(View v) {
                                     // Format for display and sharing
                                     String textDisplayForm = Message.formatForDisplay(Processor.DirInbox, mFileName, ".txt");
-                                    // For display in a webview, replace all Line Feeds with the "<br>" sequence
-                                    // Done automatically in Message.formatForDisplay now
-                                    // textDisplayForm = textDisplayForm.replaceAll("\n", "<br>");
-                                    mWebView.loadDataWithBaseURL("", textDisplayForm, "text/html", "UTF-8", "");
+                                    loadStyledWebViewHtml(textDisplayForm);
                                     // Debug Android Webview horizontal scroll issue
                                     mWebView.getSettings().setLoadWithOverviewMode(false);
                                     mWebView.getSettings().setUseWideViewPort(true);
@@ -3660,7 +3742,7 @@ public class AndFlmsg extends AppCompatActivity {
                             mWebView.clearCache(false);
                             mFileName = (String) parent.getItemAtPosition(position);
                             // Pre-load a "Formating..." Message
-                            mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
+                            loadStyledWebViewHtml(getString(R.string.txt_FormattingWait));
                             // Format for display and sharing
                             new backgroundFormatForDisplay(Processor.DirInbox).execute();
                         } catch (Exception e) {
@@ -3680,8 +3762,6 @@ public class AndFlmsg extends AppCompatActivity {
                 //Scroll to top
                 msgListView.setSelection(0);
                 msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required
-                middleToastText(getString(R.string.txt_ComposeViewLongPress));
                 // Set listener for item selection
                 msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
                     public boolean onItemLongClick(AdapterView<?> parent,
@@ -3797,7 +3877,7 @@ public class AndFlmsg extends AppCompatActivity {
                             // mWebView.getSettings().setUseWideViewPort(true);
 
                             // Pre-load a "Formating..." Message
-                            mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
+                            loadStyledWebViewHtml(getString(R.string.txt_FormattingWait));
                             // Format for entering new message
                             mFileName = (String) parent.getItemAtPosition(position);
                             new backgroundNewFormDisplay().execute();
@@ -3818,8 +3898,6 @@ public class AndFlmsg extends AppCompatActivity {
                 //Scroll to top
                 msgListView.setSelection(0);
                 msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required for web pages
-                middleToastText(getString(R.string.txt_DraftViewLongPress));
                 // Set listener for item selection
                 msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
                     public boolean onItemLongClick(AdapterView<?> parent,
@@ -3876,7 +3954,7 @@ public class AndFlmsg extends AppCompatActivity {
                             //Prevent caching of pictures
                             mWebView.clearCache(false);
                             // Pre-load a "Formating..." Message
-                            mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
+                            loadStyledWebViewHtml(getString(R.string.txt_FormattingWait));
                             // Get the file name selected in the list
                             mFileName = (String) parent.getItemAtPosition(position);
                             new backgroundFormatForEditing(Processor.DirDrafts, jsSendDraftFormDataInject).execute();
@@ -3897,8 +3975,6 @@ public class AndFlmsg extends AppCompatActivity {
                 //Scroll to top
                 msgListView.setSelection(0);
                 msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required for web pages
-                middleToastText(getString(R.string.txt_TemplatesView));
                 // Set listener for item selection
                 msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
                     public boolean onItemLongClick(AdapterView<?> parent,
@@ -3953,7 +4029,7 @@ public class AndFlmsg extends AppCompatActivity {
                             mWebView.clearCache(false);
                             mWebView.addJavascriptInterface(new JavascriptAccess(AndFlmsg.myContext),
                                     "JavascriptAccess");
-                            mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
+                            loadStyledWebViewHtml(getString(R.string.txt_FormattingWait));
                             // Get the file name selected in the list
                             mFileName = (String) parent.getItemAtPosition(position);
                             new backgroundFormatForEditing(Processor.DirTemplates,
@@ -3975,8 +4051,6 @@ public class AndFlmsg extends AppCompatActivity {
                 //Scroll to top
                 msgListView.setSelection(0);
                 msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required
-                middleToastText(getString(R.string.txt_OutboxView));
                 // Set listener for item selection
                 msgListView
                         .setOnItemLongClickListener(new OnItemLongClickListener() {
@@ -4297,7 +4371,7 @@ public class AndFlmsg extends AppCompatActivity {
                                     mWebView.clearCache(false);
                                     mFileName = (String) parent.getItemAtPosition(position);
                                     // Pre-load a "Formating..." Message
-                                    mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
+                                    loadStyledWebViewHtml(getString(R.string.txt_FormattingWait));
                                     // Format for display and sharing
                                     new backgroundFormatForDisplay(Processor.DirOutbox).execute();
                                     // Update mode and Tx time information
@@ -4482,7 +4556,7 @@ public class AndFlmsg extends AppCompatActivity {
                                     mWebView.clearCache(false);
                                     mFileName = (String) parent.getItemAtPosition(position);
                                     // Pre-load a "Formating..." Message
-                                    mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
+                                    loadStyledWebViewHtml(getString(R.string.txt_FormattingWait));
                                     // Format for display and sharing
                                     new backgroundFormatForDisplay(Processor.DirSent).execute();
                                 } catch (Exception e) {
@@ -4503,8 +4577,6 @@ public class AndFlmsg extends AppCompatActivity {
                 msgListView.setSelection(0);
                 // Set listener for item selection
                 msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required
-                middleToastText(getString(R.string.txt_LogsView));
                 msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
                     public boolean onItemLongClick(AdapterView<?> parent,
                                                    View view, final int position, long id) {
@@ -4585,10 +4657,42 @@ public class AndFlmsg extends AppCompatActivity {
 
         }
 
+        // Highlight active message folder & update Fmsg folder label
+        TextView folderTitleTv = (TextView) findViewById(R.id.fmsg_folder_title);
+        if (folderTitleTv != null) {
+            switch (msgScreen) {
+                case INBOXVIEW:
+                    folderTitleTv.setText("INBOX · RECEIVED");
+                    break;
+                case FORMSVIEW:
+                    folderTitleTv.setText("COMPOSE · ENTRY FORMS");
+                    break;
+                case TEMPLATESVIEW:
+                    folderTitleTv.setText("TEMPLATES · SAVED");
+                    break;
+                case DRAFTSVIEW:
+                    folderTitleTv.setText("DRAFTS · IN PROGRESS");
+                    break;
+                case OUTBOXVIEW:
+                    folderTitleTv.setText("OUTBOX · QUEUED FOR TX");
+                    break;
+                case SENTITEMSVIEW:
+                    folderTitleTv.setText("SENT · ARCHIVE");
+                    break;
+                case LOGSVIEW:
+                    folderTitleTv.setText("LOGS · ACTIVITY");
+                    break;
+                default:
+                    folderTitleTv.setText("MESSAGES");
+                    break;
+            }
+        }
+
         // Initialize the common buttons on the Message layout
 
         // Initialize the Inbox view button
         myButton = (Button) findViewById(R.id.button_inbox);
+        myButton.setSelected(msgScreen == INBOXVIEW);
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -4598,6 +4702,7 @@ public class AndFlmsg extends AppCompatActivity {
 
         // Initialize the Forms view button
         myButton = (Button) findViewById(R.id.button_forms);
+        myButton.setSelected(msgScreen == FORMSVIEW);
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -4607,6 +4712,7 @@ public class AndFlmsg extends AppCompatActivity {
 
         // Initialize the Template view button
         myButton = (Button) findViewById(R.id.button_templates);
+        myButton.setSelected(msgScreen == TEMPLATESVIEW);
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -4616,6 +4722,7 @@ public class AndFlmsg extends AppCompatActivity {
 
         // Initialize the Drafts view button
         myButton = (Button) findViewById(R.id.button_drafts);
+        myButton.setSelected(msgScreen == DRAFTSVIEW);
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -4625,6 +4732,7 @@ public class AndFlmsg extends AppCompatActivity {
 
         // Initialize the Outbox view button
         myButton = (Button) findViewById(R.id.button_outbox);
+        myButton.setSelected(msgScreen == OUTBOXVIEW);
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -4632,8 +4740,9 @@ public class AndFlmsg extends AppCompatActivity {
             }
         });
 
-        // Initialize the Forms view button
+        // Initialize the Sent view button
         myButton = (Button) findViewById(R.id.button_sentitems);
+        myButton.setSelected(msgScreen == SENTITEMSVIEW);
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -4641,8 +4750,9 @@ public class AndFlmsg extends AppCompatActivity {
             }
         });
 
-        // Initialize the Template view button
+        // Initialize the Logs view button
         myButton = (Button) findViewById(R.id.button_logs);
+        myButton.setSelected(msgScreen == LOGSVIEW);
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -4807,10 +4917,12 @@ public class AndFlmsg extends AppCompatActivity {
 
         //Ensure we reset the swipe action
         AndFlmsg.inFormDisplay = false;
+        lastModemWithWaterfall = withWaterfall;
 
         if (withWaterfall) {
             currentview = MODEMVIEWwithWF;
             setContentView(R.layout.modemwithwf);
+            FmsgTheme.bindHeader(this, FmsgTheme.TAB_MODEM);
             screenAnimation((ViewGroup) findViewById(R.id.modemwwfscreen),
                     screenAnimation);
             // Get the waterfall view object for the runnable
@@ -4818,6 +4930,7 @@ public class AndFlmsg extends AppCompatActivity {
         } else {
             currentview = MODEMVIEWnoWF;
             setContentView(R.layout.modemwithoutwf);
+            FmsgTheme.bindHeader(this, FmsgTheme.TAB_MODEM);
             screenAnimation((ViewGroup) findViewById(R.id.modemnwfscreen),
                     screenAnimation);
             myWFView = null;
@@ -4825,7 +4938,7 @@ public class AndFlmsg extends AppCompatActivity {
 
         myModemTV = (TextView) findViewById(R.id.modemview);
         myModemTV.setHorizontallyScrolling(false);
-        myModemTV.setTextSize(16);
+        myModemTV.setTextSize(14);
 
         //Allow select/copy
         if (android.os.Build.VERSION.SDK_INT >= 11) {
@@ -4847,9 +4960,6 @@ public class AndFlmsg extends AppCompatActivity {
         // update with whatever we have already accumulated then scroll
         //RadioMSG.mHandler.post(RadioMSG.setModemScreen);
         AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen);
-
-        // Advise user of which screen we are in
-        middleToastText(getString(R.string.txt_ModemScreen));
 
         if (withWaterfall) { // initialise two extra buttons
 
@@ -5131,6 +5241,7 @@ public class AndFlmsg extends AppCompatActivity {
 
         // JD Initialize the WATERFALL ON/OFF button
         myButton = (Button) findViewById(R.id.button_waterfallONOFF);
+        myButton.setSelected(withWaterfall);
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -5173,8 +5284,9 @@ public class AndFlmsg extends AppCompatActivity {
 
         // Open APRS layout by default until we have other activities defined
         setContentView(R.layout.about);
+        FmsgTheme.bindHeader(this, FmsgTheme.TAB_NONE);
         TextView myversion = (TextView) findViewById(R.id.versiontextview);
-        myversion.setText("          " + Processor.version);
+        myversion.setText("VERSION " + Processor.version);
 
         // JD Initialize the return to terminal button
         myButton = (Button) findViewById(R.id.button_returntoterminal);

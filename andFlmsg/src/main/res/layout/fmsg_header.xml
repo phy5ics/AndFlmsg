@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/fmsg_header_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/fmsgGround"
+    android:orientation="vertical">
+
+    <!-- Row 1: Brand mark + 4-mode switcher (DAY | RED | WP | P43) + Menu key -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp">
+
+        <ImageView
+            android:id="@+id/fmsg_brand_mark"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="@string/txt_app_name"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_fmsg_mark"
+            app:tint="?attr/fmsgText" />
+
+        <TextView
+            android:id="@+id/fmsg_brand_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/geist"
+            android:letterSpacing="0.16"
+            android:singleLine="true"
+            android:text="@string/txt_app_name"
+            android:textAllCaps="true"
+            android:textColor="?attr/fmsgText"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <!-- 4-mode color scheme selector -->
+        <LinearLayout
+            android:id="@+id/fmsg_scheme_group"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_scheme_day"
+                style="@style/FmsgSegButton"
+                android:layout_width="40dp"
+                android:layout_height="match_parent"
+                android:text="DAY"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/btn_scheme_red"
+                style="@style/FmsgSegButton"
+                android:layout_width="40dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="-1dp"
+                android:text="RED"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/btn_scheme_wp"
+                style="@style/FmsgSegButton"
+                android:layout_width="36dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="-1dp"
+                android:text="WP"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/btn_scheme_p43"
+                style="@style/FmsgSegButton"
+                android:layout_width="40dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="-1dp"
+                android:text="P43"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_fmsg_menu"
+            android:layout_width="30dp"
+            android:layout_height="28dp"
+            android:layout_marginLeft="8dp"
+            android:background="@drawable/fmsg_btn_outline"
+            android:contentDescription="@string/txt_Settings"
+            android:padding="5dp"
+            android:scaleType="centerInside"
+            app:srcCompat="@drawable/ic_fmsg_menu"
+            app:tint="?attr/fmsgText" />
+    </LinearLayout>
+
+    <!-- Row 2: Live Modem Telemetry Strip -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/fmsgLineStrong" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="28dp"
+        android:background="?attr/fmsgSurface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp">
+
+        <TextView
+            android:id="@+id/fmsg_status_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="18dp"
+            android:background="@drawable/fmsg_badge_off"
+            android:fontFamily="@font/geist_mono"
+            android:gravity="center"
+            android:letterSpacing="0.10"
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp"
+            android:text="OFF"
+            android:textAllCaps="true"
+            android:textColor="?attr/fmsgMuted"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/fmsg_status_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/geist_mono"
+            android:letterSpacing="0.08"
+            android:singleLine="true"
+            android:text="MODEM STANDBY"
+            android:textAllCaps="true"
+            android:textColor="?attr/fmsgText"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/fmsg_callsign_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/geist_mono"
+            android:letterSpacing="0.10"
+            android:singleLine="true"
+            android:text="NOCALL"
+            android:textAllCaps="true"
+            android:textColor="?attr/fmsgMuted"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/fmsgLine" />
+
+    <!-- Row 3: Primary Screen Segmented Bar (TERMINAL | MODEM | MESSAGES) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:layout_marginLeft="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginRight="12dp"
+        android:layout_marginBottom="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/nav_tab_terminal"
+            style="@style/FmsgSegButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="01 · TERMINAL" />
+
+        <Button
+            android:id="@+id/nav_tab_modem"
+            style="@style/FmsgSegButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="-1dp"
+            android:layout_weight="1"
+            android:text="02 · MODEM" />
+
+        <Button
+            android:id="@+id/nav_tab_messages"
+            style="@style/FmsgSegButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="-1dp"
+            android:layout_weight="1"
+            android:text="03 · MESSAGES" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/fmsgLineStrong" />
+
+</LinearLayout>

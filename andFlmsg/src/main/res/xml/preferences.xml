@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <ListPreference
+        android:defaultValue="RED"
+        android:entries="@array/themes"
+        android:entryValues="@array/themes_values"
+        android:key="APPTHEME"
+        android:summary="DAY, RED, WP, or P43 color scheme"
+        android:title="COLOR SCHEME" />
+
     <CheckBoxPreference
         android:defaultValue="false"
         android:key="USEMODELIST"
@@ -16,12 +24,6 @@
     <PreferenceScreen
         android:key="userInterfacePS"
         android:title="@string/pref_UserInterface">
-        <ListPreference
-            android:defaultValue="0"
-            android:entries="@array/themes"
-            android:entryValues="@array/themes_values"
-            android:key="APPTHEME"
-            android:title="@string/pref_AppTheme" />
         <EditTextPreference
             android:defaultValue="12"
             android:inputType="number"

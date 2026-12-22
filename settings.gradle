@@ -21,6 +21,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'AndFlmsg'
+rootProject.name = 'FMSG'
 include(':app')
 project(':app').projectDir = file('andFlmsg')

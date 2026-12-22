@@ -1,90 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
-		<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" 
-			android:orientation="vertical" 
-			android:layout_width="fill_parent"
-		    android:background="#F0000040"
-			android:layout_height="match_parent"
-			android:weightSum="1">
-			<LinearLayout
-			    android:id="@+id/FrameLayout2"
-			    android:layout_width="fill_parent"
-			    android:layout_height="wrap_content"
-			    android:layout_weight="0.02"
-			    android:orientation="horizontal"
-			    android:weightSum="1" >
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/fmsgGround"
+    android:orientation="vertical">
 
-			    <Button
-			        android:id="@+id/button_viewashtmldelivery"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_HtmlDelivery" >
-			    </Button>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/fmsgSurface"
+        android:orientation="vertical"
+        android:padding="8dp">
 
-			    <Button
-			        android:id="@+id/button_viewashtmlfilecopy"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_HtmlFileCopy" >
-			    </Button>
+        <LinearLayout
+            android:id="@+id/FrameLayout2"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginBottom="6dp"
+            android:orientation="horizontal">
 
-			    <Button
-			        android:id="@+id/button_viewasplaintext"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_PlainText" >
-			    </Button>
-			    <Button
-			        android:id="@+id/button_return"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_Return" >
-			    </Button>
-			</LinearLayout>
+            <Button
+                android:id="@+id/button_viewashtmldelivery"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="3dp"
+                android:layout_weight="1"
+                android:text="@string/bt_HtmlDelivery" />
 
-			<LinearLayout
-			    android:id="@+id/FrameLayout3"
-			    android:layout_width="fill_parent"
-			    android:layout_height="wrap_content"
-			    android:layout_weight="0.02"
-			    android:orientation="horizontal"
-			    android:weightSum="1" >
-			    <Button
-			        android:id="@+id/button_cpdrafts"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_CopyToDrafts" >
-			    </Button>
-			    <Button
-			        android:id="@+id/button_cpoutbox"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_CopyToOutbox" >
-			    </Button>
-			    			    <Button
-			        android:id="@+id/button_delete"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_Delete" >
-			    </Button>
-			    <Button
-			        android:id="@+id/button_shareforward"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_Share" >
-			    </Button>
-			</LinearLayout>
-			<WebView  
-				android:id="@+id/htmlwebview1"
-				android:layout_width="fill_parent"
-				android:layout_height="wrap_content"
-				android:layout_weight="0.96" 
-			/>
-		</LinearLayout>
+            <Button
+                android:id="@+id/button_viewashtmlfilecopy"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="1"
+                android:text="@string/bt_HtmlFileCopy" />
+
+            <Button
+                android:id="@+id/button_viewasplaintext"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="1"
+                android:text="@string/bt_PlainText" />
+
+            <Button
+                android:id="@+id/button_return"
+                style="@style/FmsgButton.Primary"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_weight="1"
+                android:text="@string/bt_Return" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/FrameLayout3"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/button_cpdrafts"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="3dp"
+                android:layout_weight="1"
+                android:text="@string/bt_CopyToDrafts" />
+
+            <Button
+                android:id="@+id/button_cpoutbox"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="1"
+                android:text="@string/bt_CopyToOutbox" />
+
+            <Button
+                android:id="@+id/button_delete"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="1"
+                android:text="@string/bt_Delete" />
+
+            <Button
+                android:id="@+id/button_shareforward"
+                style="@style/FmsgButton.Bracket"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_weight="1"
+                android:text="@string/bt_Share" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/fmsgLineStrong" />
+
+    <WebView
+        android:id="@+id/htmlwebview1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

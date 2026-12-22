@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources>
     <string name="bt_AddDeliveryCode">Dodaj Kod Przesyłki</string>
     <string name="bt_AddMessage">Dodaj Wiadomość</string>
@@ -224,7 +224,7 @@
     <string name="txt_WRAP">WRAP</string>
     <string name="txt_WarningSharingFormOnly">Ostrzeżenie! Ma to na celu WYŁĄCZNIE udostępnianie surowego formularza. Aby zapisać wpisane dane jako wiadomość, użyj przycisków u dołu formularza. Kontynuuj wysyłanie formularza RAW (brak danych)?</string>
     <string name="txt_WelcomeIntro">\n\n Ten program jest rozpowszechniany z nadzieją, że będzie przydatny, ale BEZ JAKIEJKOLWIEK GWARANCJI; nawet domyślnej gwarancji PRZYDATNOŚCI HANDLOWEJ lub PRZYDATNOŚCI DO OKREŚLONYCH CELÓW. Więcej informacji można znaleźć w Powszechnej Licencji Publicznej GNU.\n\n Przesuń palcem po ekranie, aby przejść do innych ekranów i użyj przycisku Menu urządzenia, aby uzyskać dostęp do preferencji i dodatkowych funkcji.\n\n Odwiedź stronę www.w1hkj.com, aby uzyskać więcej informacji\n\n 73, Fldigi Team \n\n</string>
-    <string name="txt_WelcomeToAndFlmsg">Witamy w AndFlmsg</string>
+    <string name="txt_WelcomeToAndFlmsg">Witamy w FMSG</string>
     <string name="txt_Yes">Tak</string>
     <string name="txt_arlmessage">ARRL Wiadomość</string>
     <string name="txt_crash_toast_text">Wyślij do autora wiadomość e-mail z informacjami o awarii, aby pomóc w korekcie problemów. Dzięki i 73.</string>

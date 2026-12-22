@@ -1,94 +1,166 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    android:weightSum="1"
-	android:id="@+id/mailscreen" >
-    <ListView android:layout_width="fill_parent"
-        android:stackFromBottom="true"
-        android:transcriptMode="alwaysScroll"
-        android:id="@+id/maillist"
-        android:layout_height="298dp"
-        android:layout_weight="0.82"/>
+    android:id="@+id/mailscreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/fmsgGround"
+    android:orientation="vertical">
+
+    <include layout="@layout/fmsg_header" />
+
+    <!-- Folder Header Strip (matches Fmsg CHAT section header) -->
     <LinearLayout
-        android:id="@+id/FrameLayout3"
-        android:layout_width="fill_parent"
-        android:layout_height="50dp"
-        android:layout_weight="0.08"
-        android:weightSum="1">
-        <Button
-            android:id="@+id/button_inbox"
-            android:text="@string/bt_Inbox"
-            android:layout_height="fill_parent"
-            android:layout_weight="0.25"
-            android:layout_width="fill_parent">
-        </Button>
-        <Button
-            android:id="@+id/button_forms"
-            android:text="@string/bt_Compose"
-            android:layout_height="fill_parent"
-            android:layout_weight="0.25"
-            android:layout_width="fill_parent">
-        </Button>
-        <Button
-            android:id="@+id/button_templates"
-            android:text="@string/bt_Templates"
-            android:layout_height="fill_parent"
-            android:layout_weight="0.25"
-            android:layout_width="fill_parent">
-        </Button>
-        <Button
-            android:id="@+id/button_drafts"
-            android:text="@string/bt_Drafts"
-            android:layout_height="fill_parent"
-            android:layout_weight="0.25"
-            android:layout_width="fill_parent">
-        </Button>
-        </LinearLayout>
-    <LinearLayout
-        android:id="@+id/FrameLayout4"
-        android:layout_width="fill_parent"
-        android:layout_height="50dp"
-        android:layout_weight="0.08"
-        android:weightSum="1">
-        <Button
-            android:id="@+id/button_outbox"
-            android:text="@string/bt_Outbox"
-            android:layout_height="fill_parent"
-            android:layout_weight="0.25"
-            android:layout_width="fill_parent">
-        </Button>
-        <Button
-            android:id="@+id/button_sentitems"
-            android:text="@string/bt_Sent"
-            android:layout_height="fill_parent"
-            android:layout_weight="0.25"
-            android:layout_width="fill_parent">
-        </Button>
-        <Button
-            android:id="@+id/button_logs"
-            android:text="@string/bt_Logs"
-            android:layout_height="fill_parent"
-            android:layout_weight="0.25"
-            android:layout_width="fill_parent">
-        </Button>
-        <Button
-            android:id="@+id/button_sendall"
-            android:text="@string/bt_SendAllMessages"
-            android:layout_height="fill_parent"
-            android:enabled="false"
-            android:layout_weight="0.25"
-            android:layout_width="fill_parent">
-        </Button>
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingTop="8dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/fmsg_folder_title"
+            style="@style/FmsgLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="MESSAGES"
+            android:textColor="?attr/fmsgAccent" />
+
+        <TextView
+            style="@style/FmsgLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="HOLD ENTRY TO OPEN" />
     </LinearLayout>
+
+    <ListView
+        android:id="@+id/maillist"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:layout_marginBottom="10dp"
+        android:layout_weight="1"
+        android:background="@drawable/fmsg_panel"
+        android:divider="?attr/fmsgLine"
+        android:dividerHeight="1dp"
+        android:listSelector="?attr/fmsgSurfaceActive"
+        android:stackFromBottom="true"
+        android:transcriptMode="alwaysScroll" />
+
+    <!-- Bottom Folder & Dispatch Matrix -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/fmsgLineStrong" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/fmsgSurface"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:id="@+id/FrameLayout3"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginBottom="6dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/button_inbox"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="3dp"
+                android:layout_weight="0.25"
+                android:text="@string/bt_Inbox" />
+
+            <Button
+                android:id="@+id/button_forms"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="0.25"
+                android:text="@string/bt_Compose" />
+
+            <Button
+                android:id="@+id/button_templates"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="0.25"
+                android:text="@string/bt_Templates" />
+
+            <Button
+                android:id="@+id/button_drafts"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_weight="0.25"
+                android:text="@string/bt_Drafts" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/FrameLayout4"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/button_outbox"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="3dp"
+                android:layout_weight="0.25"
+                android:text="@string/bt_Outbox" />
+
+            <Button
+                android:id="@+id/button_sentitems"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="0.25"
+                android:text="@string/bt_Sent" />
+
+            <Button
+                android:id="@+id/button_logs"
+                style="@style/FmsgButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:layout_weight="0.25"
+                android:text="@string/bt_Logs" />
+
+            <Button
+                android:id="@+id/button_sendall"
+                style="@style/FmsgButton.Bracket"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="3dp"
+                android:layout_weight="0.25"
+                android:enabled="false"
+                android:text="@string/bt_SendAllMessages" />
+        </LinearLayout>
+    </LinearLayout>
+
     <LinearLayout
         android:id="@+id/FrameLayout5"
-        android:layout_width="fill_parent"
-        android:layout_height="5dp"
-        android:layout_weight="0.08"
-        android:weightSum="1"
-        android:orientation="horizontal" >
-    </LinearLayout>
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:visibility="gone" />
+
 </LinearLayout>

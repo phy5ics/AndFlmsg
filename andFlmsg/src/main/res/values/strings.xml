@@ -53,7 +53,7 @@
     <string name="pref_AllowManualTuning">Allow Manual Tuning</string>
     <string name="pref_AlsoTransmitUpperStartTone">Also transmit upper start tone</string>
     <string name="pref_AndFlushRxPipeline">(and flush Rx pipeline)</string>
-    <string name="pref_AppTheme">App Theme</string>
+    <string name="pref_AppTheme">Color Scheme</string>
     <string name="pref_AudioFrequency">Audio Frequency, 500 to 2500Hz</string>
     <string name="pref_BandwidthHz">Bandwidth (Hz)</string>
     <string name="pref_BandwidthRelativeToSignalWidth">(Bandwidth Relative to Signal Width)</string>
@@ -152,7 +152,7 @@
     <string name="txt_Exit">EXIT</string>
     <string name="txt_FileNameNotBlank">File Name can\'t be blank</string>
     <string name="txt_FileNotFound">File Not Found</string>
-    <string name="txt_FldigiModemOn">Fdigi Modem ON, Microphone/Bluetooth in use by Modem</string>
+    <string name="txt_FldigiModemOn">FMSG Modem ON, Microphone/Bluetooth in use by Modem</string>
     <string name="txt_FormattingWait">Formating...Please Wait</string>
     <string name="txt_Grey">Grey</string>
     <string name="txt_HTML">HTML</string>
@@ -184,7 +184,7 @@
                 \n6. Broadcast Sticky: to have sticky notifications so that the modem service is kept going in the background.
                 \n7. Read Phone State: to disconnect the Bluetooth interface when receiving a phone call. Telecommunication regulations generally forbid connecting a person to the telephone network or to do so without a warning.
                 \n\nIf you have previously denied some critical permissions, you will have to go back to the Device's Settings/Apps and re-allow the missing permission."</string>
-    <string name="txt_PleaseUseMenuExit">Please Use the Menu then the Exit option to close AndFlmsg</string>
+    <string name="txt_PleaseUseMenuExit">Please Use the Menu then the Exit option to close FMSG</string>
     <string name="txt_PleaseWaitTxing">Please Wait...Still Transmitting Message(s)</string>
     <string name="txt_Preferences">Preferences</string>
     <string name="txt_PressBackTwice">Press the Back Button twice in a row to return to the list</string>
@@ -226,12 +226,12 @@
     <string name="txt_WRAP">WRAP</string>
     <string name="txt_WarningSharingFormOnly">Warning! This is for sharing the raw Form ONLY. To save the typed data as a message, use the buttons at the bottom of the form. Proceed with sending the RAW Form (No data)?</string>
     <string name="txt_WelcomeIntro">\n\n This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.\n\n Swipe across the screen to navigate to the other screens and use the device Menu button to get access to the preferences and additional functions.\n\n Visit www.w1hkj.com for more details\n\n 73, The Fldigi Team \n\n</string>
-    <string name="txt_WelcomeToAndFlmsg">Welcome to AndFlmsg</string>
+    <string name="txt_WelcomeToAndFlmsg">Welcome to FMSG</string>
     <string name="txt_Yes">Yes</string>
     <string name="txt_arlmessage">ARRLl Message</string>
     <string name="txt_crash_toast_text">Please send crash information email to the author to help with problem correction. Thanks and 73.</string>
     <string name="txt_license">
-    Open source software under GNU licence.\n\n     Based on Fldigi and Flmsg by David (Dave) Freese (W1HKJ) and team.\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    Open source software under GNU licence.\n\n     Based on AndFlmsg by John Douyere (VK2ETA), and Fldigi / Flmsg by David (Dave) Freese (W1HKJ) and team.\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
         \nSee the GNU General Public License for more details.\n\n\nIncludes the library aFileDialog (Copyright 2013 Jose F. Maldonado), under the following license:
         \nThis library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 3 of the License, or (at your option) any later version.
         \nThis library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
@@ -249,7 +249,7 @@
     <string name="pref_CONTESTIA" translatable="false">CONTESTIA</string>
     <string name="pref_PSK" translatable="false">PSK</string>
     <string name="pref_THOR" translatable="false">THOR</string>
-    <string name="txt_app_name" translatable="false">AndFlmsg</string>
+    <string name="txt_app_name" translatable="false">FMSG</string>
     <string name="txt_0000" translatable="false">0000</string>
     <string name="pref_ButtonTextSize">Button Text Size (default 12)</string>
     <string name="txt_BluetoothAudio">Bluetooth Audio</string>

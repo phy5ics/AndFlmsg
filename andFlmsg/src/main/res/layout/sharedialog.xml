@@ -1,51 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-          android:orientation="vertical"
-          android:layout_width="match_parent"
-          android:layout_height="match_parent">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/fmsgSurface"
+    android:orientation="vertical"
+    android:padding="16dp">
 
     <TextView
+        style="@style/FmsgLabel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
         android:text="@string/txt_SharingPurpose"
-        android:textSize="@dimen/abc_text_size_medium_material" />
-    
+        android:textColor="?attr/fmsgAccent" />
+
     <RadioGroup
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical" >
+        android:orientation="vertical">
 
         <RadioButton
             android:id="@+id/forPrinting"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:checked="true"
+            android:fontFamily="@font/geist_mono"
             android:onClick="onRadioButtonClicked"
+            android:padding="6dp"
             android:text="@string/txt_ViewPrint"
-            android:checked= "true" />
+            android:textColor="?attr/fmsgText"
+            android:textSize="13sp" />
 
         <RadioButton
             android:id="@+id/forSendingAsAttachment"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:checked="false"
+            android:fontFamily="@font/geist_mono"
             android:onClick="onRadioButtonClicked"
+            android:padding="6dp"
             android:text="@string/txt_SendOverNetworkAsAttachment"
-            android:checked= "false" />"
+            android:textColor="?attr/fmsgText"
+            android:textSize="13sp" />
 
         <RadioButton
             android:id="@+id/forSendingAsText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:checked="false"
+            android:fontFamily="@font/geist_mono"
             android:onClick="onRadioButtonClicked"
+            android:padding="6dp"
             android:text="@string/txt_SendOverNetworkAsText"
-            android:checked= "false" />"
+            android:textColor="?attr/fmsgText"
+            android:textSize="13sp" />
 
     </RadioGroup>
-    
+
     <TextView
+        style="@style/FmsgLabel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/txt_AndFormat"
-        android:textSize="@dimen/abc_text_size_medium_material" />
-    
+        android:layout_marginTop="12dp"
+        android:text="@string/txt_AndFormat" />
+
 </LinearLayout>

@@ -1,76 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-	<color name="complete_black">#FF000000</color>
-	<color name="complete_white">#FFFFFFFF</color>
-	<color name="some_green">#14a805</color>
-    <color name="icon_yellow">#FFf6ff33</color>
+    <!-- ================================================================== -->
+    <!-- FMSG APPLICATION THEMES (Day, Red, WP, P43)                     -->
+    <!-- ================================================================== -->
 
+    <!-- 1. DAY ("for the sun") -->
+    <style name="Fmsg.Day" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="fmsgGround">@color/fmsg_day_ground</item>
+        <item name="fmsgSurface">@color/fmsg_day_surface</item>
+        <item name="fmsgSurfaceActive">@color/fmsg_day_surface_active</item>
+        <item name="fmsgText">@color/fmsg_day_text</item>
+        <item name="fmsgMuted">@color/fmsg_day_muted</item>
+        <item name="fmsgTertiary">@color/fmsg_day_tertiary</item>
+        <item name="fmsgAccent">@color/fmsg_day_accent</item>
+        <item name="fmsgOnAccent">@color/fmsg_day_on_accent</item>
+        <item name="fmsgLine">@color/fmsg_day_line</item>
+        <item name="fmsgLineStrong">@color/fmsg_day_line_strong</item>
 
-	<!-- Alias for Theme.AppCompat -->
-    <style name="andFlmsgStandard" parent="Theme.AppCompat">
+        <item name="android:windowBackground">@color/fmsg_day_ground</item>
+        <item name="android:colorBackground">@color/fmsg_day_ground</item>
+        <item name="colorPrimary">@color/fmsg_day_surface</item>
+        <item name="colorPrimaryDark">@color/fmsg_day_ground</item>
+        <item name="colorAccent">@color/fmsg_day_accent</item>
+        <item name="colorControlNormal">@color/fmsg_day_line_strong</item>
+        <item name="colorControlActivated">@color/fmsg_day_accent</item>
+        <item name="android:textColorPrimary">@color/fmsg_day_text</item>
+        <item name="android:textColorSecondary">@color/fmsg_day_muted</item>
+        <item name="android:textColorHint">@color/fmsg_day_tertiary</item>
+        <item name="android:statusBarColor">@color/fmsg_day_ground</item>
+        <item name="android:navigationBarColor">@color/fmsg_day_surface</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">true</item>
+        <item name="android:fontFamily">@font/geist</item>
+        <item name="fontFamily">@font/geist</item>
+        <item name="alertDialogTheme">@style/Fmsg.Dialog.Day</item>
+        <item name="android:alertDialogTheme">@style/Fmsg.Dialog.Day</item>
+        <item name="popupMenuStyle">@style/Fmsg.PopupMenu.Day</item>
+        <item name="android:popupMenuStyle">@style/Fmsg.PopupMenu.Day</item>
+        <item name="android:itemBackground">@color/fmsg_day_surface</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/complete_black</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/ic_splash_fmsg</item>
     </style>
 
-    
-	<!-- Custom Application theme - in fact Alias for Theme.AppCompat.Light -->
-    <style name="andFlmsgStandardLight" parent="Theme.AppCompat.Light">
-              	<item name="android:windowBackground">@color/complete_white</item>
-				<item name="android:background">@color/complete_white</item>
-      			<item name="android:colorBackground">@color/complete_white</item>
-    </style>
-    
-    
-    <!-- Custom Application theme - in fact Alias for Theme.AppCompat.Dark but with full back windows -->
-    <style name="andFlmsgStandardDark" parent="Theme.AppCompat">
-              	<item name="android:windowBackground">@color/complete_black</item>
-				<item name="android:background">@color/complete_black</item>
-      			<item name="android:colorBackground">@color/complete_black</item>
-    </style>
-    
+    <!-- 2. RED ("for your eyes") -->
+    <style name="Fmsg.Red" parent="Theme.AppCompat.NoActionBar">
+        <item name="fmsgGround">@color/fmsg_red_ground</item>
+        <item name="fmsgSurface">@color/fmsg_red_surface</item>
+        <item name="fmsgSurfaceActive">@color/fmsg_red_surface_active</item>
+        <item name="fmsgText">@color/fmsg_red_text</item>
+        <item name="fmsgMuted">@color/fmsg_red_muted</item>
+        <item name="fmsgTertiary">@color/fmsg_red_tertiary</item>
+        <item name="fmsgAccent">@color/fmsg_red_accent</item>
+        <item name="fmsgOnAccent">@color/fmsg_red_on_accent</item>
+        <item name="fmsgLine">@color/fmsg_red_line</item>
+        <item name="fmsgLineStrong">@color/fmsg_red_line_strong</item>
 
-    <!-- Customized Application theme for small screens (Reduces the height of the action 
-          bar and uses the custom 3 horizontal dots overflow/menu icon. -->
-    <style name="andFlmsgSmallScreen" parent="Theme.AppCompat">
-        <!-- Pointer to Overflow style ***MUST*** go here or it will not work -->
-        <item name="android:actionOverflowButtonStyle" tools:targetApi="21">@style/AppTheme.OverFlow</item>
-        <item name="actionOverflowButtonStyle" >@style/AppTheme.OverFlow</item>
-<!--
--->
-         <!--Action bar style-->
-        <item name="android:actionBarStyle" tools:targetApi="21">@style/AppTheme.ActionBar</item>
-        <item name="actionBarStyle" >@style/AppTheme.ActionBar</item>
-<!-- test
-		<item name="android:background">@color/complete_black</item>
-      	<item name="android:colorBackground">@color/complete_black</item>
--->
-      	<item name="android:windowBackground">@color/complete_black</item>
-    
-    </style>
-
-    <style name="AppTheme.OverFlow" parent="Widget.AppCompat.ActionButton.Overflow">
-        <item name="android:src">@drawable/overflowicon</item>
-    </style>
-    
-    <style name="AppTheme.ActionBar" parent="Widget.AppCompat.ActionBar">
-        <item name="titleTextStyle">@style/AppTheme.ActionBar.TitleText</item>
-        <item name="android:titleTextStyle" tools:targetApi="21">@style/AppTheme.ActionBar.TitleText</item>
-        <item name="android:height">30sp</item>
-        <item name="height">30sp</item>
-        <item name="progressBarStyle">@style/ActionBarHorizontalProgressStyle</item>
-    	<item name="android:progressBarStyle">@style/ActionBarHorizontalProgressStyle</item>
+        <item name="android:windowBackground">@color/fmsg_red_ground</item>
+        <item name="android:colorBackground">@color/fmsg_red_ground</item>
+        <item name="colorPrimary">@color/fmsg_red_surface</item>
+        <item name="colorPrimaryDark">@color/fmsg_red_ground</item>
+        <item name="colorAccent">@color/fmsg_red_accent</item>
+        <item name="colorControlNormal">@color/fmsg_red_line_strong</item>
+        <item name="colorControlActivated">@color/fmsg_red_accent</item>
+        <item name="android:textColorPrimary">@color/fmsg_red_text</item>
+        <item name="android:textColorSecondary">@color/fmsg_red_muted</item>
+        <item name="android:textColorHint">@color/fmsg_red_tertiary</item>
+        <item name="android:statusBarColor">@color/fmsg_red_ground</item>
+        <item name="android:navigationBarColor">@color/fmsg_red_surface</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
+        <item name="android:fontFamily">@font/geist</item>
+        <item name="fontFamily">@font/geist</item>
+        <item name="alertDialogTheme">@style/Fmsg.Dialog.Red</item>
+        <item name="android:alertDialogTheme">@style/Fmsg.Dialog.Red</item>
+        <item name="popupMenuStyle">@style/Fmsg.PopupMenu.Dark</item>
+        <item name="android:popupMenuStyle">@style/Fmsg.PopupMenu.Dark</item>
+        <item name="android:itemBackground">@color/fmsg_red_surface</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/complete_black</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/ic_splash_fmsg</item>
     </style>
 
-    <style name="AppTheme.ActionBar.TitleText" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
-        <item name="android:textSize">16sp</item>
+    <!-- 3. WP ("behind tubes" — White Phosphor) -->
+    <style name="Fmsg.WP" parent="Theme.AppCompat.NoActionBar">
+        <item name="fmsgGround">@color/fmsg_wp_ground</item>
+        <item name="fmsgSurface">@color/fmsg_wp_surface</item>
+        <item name="fmsgSurfaceActive">@color/fmsg_wp_surface_active</item>
+        <item name="fmsgText">@color/fmsg_wp_text</item>
+        <item name="fmsgMuted">@color/fmsg_wp_muted</item>
+        <item name="fmsgTertiary">@color/fmsg_wp_tertiary</item>
+        <item name="fmsgAccent">@color/fmsg_wp_accent</item>
+        <item name="fmsgOnAccent">@color/fmsg_wp_on_accent</item>
+        <item name="fmsgLine">@color/fmsg_wp_line</item>
+        <item name="fmsgLineStrong">@color/fmsg_wp_line_strong</item>
+
+        <item name="android:windowBackground">@color/fmsg_wp_ground</item>
+        <item name="android:colorBackground">@color/fmsg_wp_ground</item>
+        <item name="colorPrimary">@color/fmsg_wp_surface</item>
+        <item name="colorPrimaryDark">@color/fmsg_wp_ground</item>
+        <item name="colorAccent">@color/fmsg_wp_accent</item>
+        <item name="colorControlNormal">@color/fmsg_wp_line_strong</item>
+        <item name="colorControlActivated">@color/fmsg_wp_accent</item>
+        <item name="android:textColorPrimary">@color/fmsg_wp_text</item>
+        <item name="android:textColorSecondary">@color/fmsg_wp_muted</item>
+        <item name="android:textColorHint">@color/fmsg_wp_tertiary</item>
+        <item name="android:statusBarColor">@color/fmsg_wp_ground</item>
+        <item name="android:navigationBarColor">@color/fmsg_wp_surface</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
+        <item name="android:fontFamily">@font/geist</item>
+        <item name="fontFamily">@font/geist</item>
+        <item name="alertDialogTheme">@style/Fmsg.Dialog.WP</item>
+        <item name="android:alertDialogTheme">@style/Fmsg.Dialog.WP</item>
+        <item name="popupMenuStyle">@style/Fmsg.PopupMenu.Dark</item>
+        <item name="android:popupMenuStyle">@style/Fmsg.PopupMenu.Dark</item>
+        <item name="android:itemBackground">@color/fmsg_wp_surface</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/complete_black</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/ic_splash_fmsg</item>
     </style>
 
-	<style name="ActionBarHorizontalProgressStyle" parent="Widget.AppCompat.ProgressBar.Horizontal">
-<!-- debug
-   	    <item name="android:progressDrawable">@drawable/progress_horizontal_holo_light</item>
-   	    <item name="android:progressDrawable">@android:drawable/star_rating_bar_full</item>
--->
-		<item name="android:background">@color/some_green</item>
-	    <item name="android:minHeight">15dip</item>
-	    <item name="android:maxHeight">15dip</item>
-   	</style>
+    <!-- 4. P43 ("behind tubes" — Green Phosphor) -->
+    <style name="Fmsg.P43" parent="Theme.AppCompat.NoActionBar">
+        <item name="fmsgGround">@color/fmsg_p43_ground</item>
+        <item name="fmsgSurface">@color/fmsg_p43_surface</item>
+        <item name="fmsgSurfaceActive">@color/fmsg_p43_surface_active</item>
+        <item name="fmsgText">@color/fmsg_p43_text</item>
+        <item name="fmsgMuted">@color/fmsg_p43_muted</item>
+        <item name="fmsgTertiary">@color/fmsg_p43_tertiary</item>
+        <item name="fmsgAccent">@color/fmsg_p43_accent</item>
+        <item name="fmsgOnAccent">@color/fmsg_p43_on_accent</item>
+        <item name="fmsgLine">@color/fmsg_p43_line</item>
+        <item name="fmsgLineStrong">@color/fmsg_p43_line_strong</item>
+
+        <item name="android:windowBackground">@color/fmsg_p43_ground</item>
+        <item name="android:colorBackground">@color/fmsg_p43_ground</item>
+        <item name="colorPrimary">@color/fmsg_p43_surface</item>
+        <item name="colorPrimaryDark">@color/fmsg_p43_ground</item>
+        <item name="colorAccent">@color/fmsg_p43_accent</item>
+        <item name="colorControlNormal">@color/fmsg_p43_line_strong</item>
+        <item name="colorControlActivated">@color/fmsg_p43_accent</item>
+        <item name="android:textColorPrimary">@color/fmsg_p43_text</item>
+        <item name="android:textColorSecondary">@color/fmsg_p43_muted</item>
+        <item name="android:textColorHint">@color/fmsg_p43_tertiary</item>
+        <item name="android:statusBarColor">@color/fmsg_p43_ground</item>
+        <item name="android:navigationBarColor">@color/fmsg_p43_surface</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
+        <item name="android:fontFamily">@font/geist</item>
+        <item name="fontFamily">@font/geist</item>
+        <item name="alertDialogTheme">@style/Fmsg.Dialog.P43</item>
+        <item name="android:alertDialogTheme">@style/Fmsg.Dialog.P43</item>
+        <item name="popupMenuStyle">@style/Fmsg.PopupMenu.Dark</item>
+        <item name="android:popupMenuStyle">@style/Fmsg.PopupMenu.Dark</item>
+        <item name="android:itemBackground">@color/fmsg_p43_surface</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/complete_black</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/ic_splash_fmsg</item>
+    </style>
+
+    <!-- Legacy style aliases mapped to Fmsg -->
+    <style name="andFlmsgStandard" parent="Fmsg.Red" />
+    <style name="andFlmsgStandardDark" parent="Fmsg.Red" />
+    <style name="andFlmsgStandardLight" parent="Fmsg.Day" />
+    <style name="andFlmsgSmallScreen" parent="Fmsg.P43" />
+
+    <!-- ================================================================== -->
+    <!-- PREFERENCE ACTIVITY THEMES (ActionBar + visible controls)          -->
+    <!-- ================================================================== -->
+    <style name="Fmsg.Prefs.Day" parent="Theme.AppCompat.Light">
+        <item name="android:windowBackground">@color/fmsg_day_ground</item>
+        <item name="android:colorBackground">@color/fmsg_day_ground</item>
+        <item name="colorPrimary">@color/fmsg_day_surface</item>
+        <item name="colorPrimaryDark">@color/fmsg_day_ground</item>
+        <item name="colorAccent">@color/fmsg_day_accent</item>
+        <item name="colorControlNormal">@color/fmsg_day_line_strong</item>
+        <item name="colorControlActivated">@color/fmsg_day_accent</item>
+        <item name="android:textColorPrimary">@color/fmsg_day_text</item>
+        <item name="android:textColorSecondary">@color/fmsg_day_muted</item>
+        <item name="android:statusBarColor">@color/fmsg_day_ground</item>
+        <item name="android:navigationBarColor">@color/fmsg_day_surface</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">true</item>
+        <item name="android:fontFamily">@font/geist_mono</item>
+    </style>
+
+    <style name="Fmsg.Prefs.Red" parent="Theme.AppCompat">
+        <item name="android:windowBackground">@color/fmsg_red_ground</item>
+        <item name="android:colorBackground">@color/fmsg_red_ground</item>
+        <item name="colorPrimary">@color/fmsg_red_surface</item>
+        <item name="colorPrimaryDark">@color/fmsg_red_ground</item>
+        <item name="colorAccent">@color/fmsg_red_accent</item>
+        <item name="colorControlNormal">@color/fmsg_red_line_strong</item>
+        <item name="colorControlActivated">@color/fmsg_red_accent</item>
+        <item name="android:textColorPrimary">@color/fmsg_red_text</item>
+        <item name="android:textColorSecondary">@color/fmsg_red_muted</item>
+        <item name="android:statusBarColor">@color/fmsg_red_ground</item>
+        <item name="android:navigationBarColor">@color/fmsg_red_surface</item>
+        <item name="android:fontFamily">@font/geist_mono</item>
+    </style>
+
+    <style name="Fmsg.Prefs.WP" parent="Theme.AppCompat">
+        <item name="android:windowBackground">@color/fmsg_wp_ground</item>
+        <item name="android:colorBackground">@color/fmsg_wp_ground</item>
+        <item name="colorPrimary">@color/fmsg_wp_surface</item>
+        <item name="colorPrimaryDark">@color/fmsg_wp_ground</item>
+        <item name="colorAccent">@color/fmsg_wp_accent</item>
+        <item name="colorControlNormal">@color/fmsg_wp_line_strong</item>
+        <item name="colorControlActivated">@color/fmsg_wp_accent</item>
+        <item name="android:textColorPrimary">@color/fmsg_wp_text</item>
+        <item name="android:textColorSecondary">@color/fmsg_wp_muted</item>
+        <item name="android:statusBarColor">@color/fmsg_wp_ground</item>
+        <item name="android:navigationBarColor">@color/fmsg_wp_surface</item>
+        <item name="android:fontFamily">@font/geist_mono</item>
+    </style>
+
+    <style name="Fmsg.Prefs.P43" parent="Theme.AppCompat">
+        <item name="android:windowBackground">@color/fmsg_p43_ground</item>
+        <item name="android:colorBackground">@color/fmsg_p43_ground</item>
+        <item name="colorPrimary">@color/fmsg_p43_surface</item>
+        <item name="colorPrimaryDark">@color/fmsg_p43_ground</item>
+        <item name="colorAccent">@color/fmsg_p43_accent</item>
+        <item name="colorControlNormal">@color/fmsg_p43_line_strong</item>
+        <item name="colorControlActivated">@color/fmsg_p43_accent</item>
+        <item name="android:textColorPrimary">@color/fmsg_p43_text</item>
+        <item name="android:textColorSecondary">@color/fmsg_p43_muted</item>
+        <item name="android:statusBarColor">@color/fmsg_p43_ground</item>
+        <item name="android:navigationBarColor">@color/fmsg_p43_surface</item>
+        <item name="android:fontFamily">@font/geist_mono</item>
+    </style>
+
+    <!-- ================================================================== -->
+    <!-- DIALOG & POPUP MENU THEMES                                         -->
+    <!-- ================================================================== -->
+    <style name="Fmsg.Dialog.Day" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:background">@color/fmsg_day_surface</item>
+        <item name="android:textColorPrimary">@color/fmsg_day_text</item>
+        <item name="android:textColorSecondary">@color/fmsg_day_muted</item>
+        <item name="colorAccent">@color/fmsg_day_accent</item>
+        <item name="android:fontFamily">@font/geist_mono</item>
+    </style>
+
+    <style name="Fmsg.Dialog.Red" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:background">@color/fmsg_red_surface</item>
+        <item name="android:textColorPrimary">@color/fmsg_red_text</item>
+        <item name="android:textColorSecondary">@color/fmsg_red_muted</item>
+        <item name="colorAccent">@color/fmsg_red_accent</item>
+        <item name="android:fontFamily">@font/geist_mono</item>
+    </style>
+
+    <style name="Fmsg.Dialog.WP" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:background">@color/fmsg_wp_surface</item>
+        <item name="android:textColorPrimary">@color/fmsg_wp_text</item>
+        <item name="android:textColorSecondary">@color/fmsg_wp_muted</item>
+        <item name="colorAccent">@color/fmsg_wp_accent</item>
+        <item name="android:fontFamily">@font/geist_mono</item>
+    </style>
+
+    <style name="Fmsg.Dialog.P43" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:background">@color/fmsg_p43_surface</item>
+        <item name="android:textColorPrimary">@color/fmsg_p43_text</item>
+        <item name="android:textColorSecondary">@color/fmsg_p43_muted</item>
+        <item name="colorAccent">@color/fmsg_p43_accent</item>
+        <item name="android:fontFamily">@font/geist_mono</item>
+    </style>
+
+    <style name="Fmsg.PopupMenu.Day" parent="Widget.AppCompat.Light.PopupMenu">
+        <item name="android:popupBackground">@drawable/fmsg_panel</item>
+    </style>
+
+    <style name="Fmsg.PopupMenu.Dark" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/fmsg_panel</item>
+    </style>
+
+    <!-- ================================================================== -->
+    <!-- FMSG COMPONENT & TYPOGRAPHY STYLES                              -->
+    <!-- ================================================================== -->
+    <style name="FmsgLabel">
+        <item name="android:fontFamily">@font/geist_mono</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.10</item>
+        <item name="android:textColor">?attr/fmsgMuted</item>
+    </style>
+
+    <style name="FmsgButton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/fmsg_btn_outline</item>
+        <item name="android:fontFamily">@font/geist_mono</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textColor">@color/fmsg_btn_text_selector</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingLeft">6dp</item>
+        <item name="android:paddingRight">6dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:stateListAnimator" tools:targetApi="21">@null</item>
+    </style>
+
+    <style name="FmsgButton.Primary" parent="FmsgButton">
+        <item name="android:background">@drawable/fmsg_btn_primary</item>
+        <item name="android:textColor">?attr/fmsgOnAccent</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="FmsgButton.Bracket" parent="FmsgButton">
+        <item name="android:background">@drawable/fmsg_btn_ptt_bracket</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.12</item>
+    </style>
+
+    <style name="FmsgSegButton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/fmsg_seg_item</item>
+        <item name="android:fontFamily">@font/geist_mono</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.10</item>
+        <item name="android:textColor">@color/fmsg_seg_text_selector</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingLeft">6dp</item>
+        <item name="android:paddingRight">6dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:stateListAnimator" tools:targetApi="21">@null</item>
+    </style>
 
 </resources>
